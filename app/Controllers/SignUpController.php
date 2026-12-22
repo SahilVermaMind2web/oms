@@ -2,24 +2,54 @@
 
 namespace App\Controllers;
 
+use App\Models\AccountModels;
+
 class SignUpController extends BaseController
 {
     public function signUp()
     {
         return view('signUp');
     }
+
     public function submit()
     {
-        $name = $this->request->getpost('name');
-        $lastname = $this->request->getpost('lname');
-        $email = $this->request->getpost('email');
-        $username = $this->request->getpost('uname');
-        $password = $this->request->getpost('password');
+        $name = $this->request->getPost('name');
+        $lastname = $this->request->getPost('lname');
+        $email = $this->request->getPost('email');
+        $username = $this->request->getPost('uname');
+        $password = $this->request->getPost('password');
+        $cPassword = $this->request->getPost('cpassword');
+        $role = $this->request->getPost('role');
 
-        echo "First Name: " . htmlspecialchars($name) . "<br>";
-        echo "Last Name: " . htmlspecialchars($lastname) . "<br>";
-        echo "E-Mail: " . htmlspecialchars($email) . "<br>";
-        echo "Username: " . htmlspecialchars($username) . "<br>";
-        // echo "Password: " . password_hash($password, PASSWORD_DEFAULT);
+        $hashedPassword = hash('sha256', $password);
+        $hashedConfirmPassword = hash('sha256', $cPassword);
+
+        if ($hashedPassword === $hashedConfirmPassword) {
+
+            // Create Model object
+            $model = new AccountModels();
+
+            // Store data in array
+            $data = [
+                'first_name' => $name,
+                'last_name'  => $lastname,
+                'username' => $username,
+                'e_mail'     => $email,
+                'password'   => $hashedPassword,
+                'user_role'  => $role
+            ];
+
+            // Insert data into database
+            $result = $model->insertAccount($data);
+
+            if ($result) {
+                echo "Signup successful!";
+            } else {
+                echo "Signup failed!";
+            }
+        } else {
+
+            echo "Password and Confirm Password do not match!";
+        }
     }
 }
