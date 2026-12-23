@@ -13,6 +13,7 @@ class AccountModels extends Model
     protected $allowedFields = [
         'first_name',
         'last_name',
+        'full_name',
         'username',
         'e_mail',
         'password',

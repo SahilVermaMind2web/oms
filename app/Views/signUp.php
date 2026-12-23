@@ -6,7 +6,7 @@
 
     <style>
         #body {
-            background-color: lightblue;
+            background-color: #eaf4f8;
             margin: 0;
             padding: 0;
         }
@@ -121,12 +121,13 @@
             <span style="font-size:10px" class="cpassworderror"></span>
 
             <label for="role">Select Role:</label>
-            <select id="role" name="role">
+            <select id="role" name="role" onchange="checkRole()">
                 <option value="" disabled selected>Select Role</option>
                 <option value="1">Admin</option>
                 <option value="2">Client</option>
             </select>
-            <span style="font-size:10px" class="adminerror"></span>
+
+            <span style="font-size:10px; color:red;" class="adminerror"></span>
 
             <br>
             <input id="button" type="submit" value="Sign Up">

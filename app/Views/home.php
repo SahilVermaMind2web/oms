@@ -177,44 +177,16 @@
             color: white;
             text-align: center;
             padding: 18px;
-            margin-top: 40px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
         }
 
         .footer p {
             margin: 0;
             font-size: 13px;
             color: #d0e2e9;
-        }
-
-        /* Responsive Design */
-
-        @media (max-width: 800px) {
-
-            .header {
-                flex-direction: column;
-                text-align: center;
-                gap: 20px;
-            }
-
-            .nav a {
-                margin: 5px;
-            }
-
-            .container {
-                width: 90%;
-            }
-
-            .hero h1 {
-                font-size: 28px;
-            }
-
-            .cards {
-                flex-direction: column;
-            }
-
-            .quote h2 {
-                font-size: 17px;
-            }
         }
     </style>
 
@@ -302,81 +274,6 @@
             </div>
 
 
-            <!-- Admin and Client Cards -->
-
-            <div class="cards">
-
-                <!-- Admin Card -->
-
-                <div class="content">
-
-                    <h2>01. Admin Dashboard</h2>
-
-                    <p>
-                        The Admin Dashboard provides centralized
-                        control over the order management system.
-                        Administrators can monitor and manage
-                        overall business activities.
-                    </p>
-
-                    <h3>Key Responsibilities</h3>
-
-                    <ul>
-
-                        <li>View all available products.</li>
-
-                        <li>View and manage client orders.</li>
-
-                        <li>View client information.</li>
-
-                        <li>Add new products.</li>
-
-                        <li>Manage client accounts.</li>
-
-                        <li>Update order quantities.</li>
-
-                        <li>Manage products and orders.</li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- Client Card -->
-
-                <div class="content">
-
-                    <h2>02. Client Dashboard</h2>
-
-                    <p>
-                        The Client Dashboard allows registered
-                        clients to access and manage their own
-                        products and order information through
-                        a personal account.
-                    </p>
-
-                    <h3>Key Responsibilities</h3>
-
-                    <ul>
-
-                        <li>View personal products.</li>
-
-                        <li>View personal orders.</li>
-
-                        <li>Manage order information.</li>
-
-                        <li>Delete their own orders.</li>
-
-                        <li>Manage their own products.</li>
-
-                        <li>View personal order details.</li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
         </div>
 
     </div>
@@ -387,9 +284,7 @@
     <div class="footer">
 
         <p>
-            © 2026 Mini Order Management System |
-            All Rights Reserved
-        </p>
+            @ 2026 Mini Order Management System </p>
 
     </div>
 

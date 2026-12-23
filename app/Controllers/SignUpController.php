@@ -6,50 +6,73 @@ use App\Models\AccountModels;
 
 class SignUpController extends BaseController
 {
+
+    // Counts the user role
     public function signUp()
     {
-        return view('signUp');
+        $db = \Config\Database::connect();
+
+        $adminCount = $db->table('account_details')
+            ->where('user_role', 1)
+            ->countAllResults();
+
+        return view('signUp', ['adminExists' => $adminCount > 0]);
     }
 
+    // get the name from the sign up page
     public function submit()
     {
         $name = $this->request->getPost('name');
         $lastname = $this->request->getPost('lname');
+        $fullname = $name . " " . $lastname;
         $email = $this->request->getPost('email');
         $username = $this->request->getPost('uname');
         $password = $this->request->getPost('password');
         $cPassword = $this->request->getPost('cpassword');
         $role = $this->request->getPost('role');
 
-        $hashedPassword = hash('sha256', $password);
-        $hashedConfirmPassword = hash('sha256', $cPassword);
+        // Check passwords
+        if ($password != $cPassword) {
+            echo "Passwords do not match!";
+            return;
+        }
 
-        if ($hashedPassword === $hashedConfirmPassword) {
+        // Check Admin
+        if ($role == 1) {
+            $db = \Config\Database::connect();
 
-            // Create Model object
-            $model = new AccountModels();
+            $adminCount = $db->table('account_details')
+                ->where('user_role', 1)
+                ->countAllResults();
 
-            // Store data in array
-            $data = [
-                'first_name' => $name,
-                'last_name'  => $lastname,
-                'username' => $username,
-                'e_mail'     => $email,
-                'password'   => $hashedPassword,
-                'user_role'  => $role
-            ];
-
-            // Insert data into database
-            $result = $model->insertAccount($data);
-
-            if ($result) {
-                echo "Signup successful!";
-            } else {
-                echo "Signup failed!";
+            if ($adminCount > 0) {
+                echo "Admin already exists!";
+                return;
             }
-        } else {
+        }
 
-            echo "Password and Confirm Password do not match!";
+        // Hash password
+        $password = hash('sha256', $password);
+
+        // Store data
+        $data = [
+            'first_name' => $name,
+            'last_name' => $lastname,
+            'full_name'  => $fullname,
+            'username' => $username,
+            'e_mail' => $email,
+            'password' => $password,
+            'user_role' => $role
+        ];
+
+        // Insert data
+        $model = new AccountModels();
+        $result = $model->insertAccount($data);
+
+        if ($result) {
+            return redirect()->to('login');
+        } else {
+            echo "Signup failed!";
         }
     }
 }

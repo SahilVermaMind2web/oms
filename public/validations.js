@@ -7,7 +7,6 @@ function signup() {
     let username = document.getElementById('uname').value.trim();
     let password = document.getElementById('password').value.trim();
     let cpassword = document.getElementById('cpassword').value.trim();
-    let role = document.getElementById('role').value.trim();
 
     let fnameError = document.querySelector('.fnameerror');
     let lnameError = document.querySelector('.lnameerror');
@@ -15,7 +14,6 @@ function signup() {
     let unameError = document.querySelector('.unameerror');
     let passwordError = document.querySelector('.passworderror');
     let cPasswordError = document.querySelector('.cpassworderror');
-    let roleError = document.querySelector('.adminerror');
 
     const nameRegex = /^[a-zA-Z]+$/;
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -73,13 +71,57 @@ function signup() {
         cPasswordError.innerHTML = "";
     }
 
-    // Role Validation
-    if (role === "") {
-        roleError.innerHTML = "Please select role";
-        isValid = false;
-    } else {
-        roleError.innerHTML = "";
-    }
 
     return isValid;
 }
+
+
+
+function checkRole() {
+
+    let role = document.getElementById('role').value;
+
+    let roleerror = document.querySelector('.adminerror');
+
+    if (role == '1') {
+
+        roleerror.innerHTML = "Admin already exists! You cannot select Admin.";
+
+        document.getElementById('role').value = '2';
+    }
+    else {
+        roleerror.innerHTML = "";
+    }
+}
+
+function login() {
+
+    let name = document.getElementById('uname').value;
+    let password = document.getElementById('password').value;
+
+    let unameError = document.querySelector('.unameerror');
+    let passwordError = document.querySelector('.passworderror');
+
+    const nameRegex = /^[a-zA-Z]+$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+    let isValid = true;
+
+    // First Name Validation
+    if (name === "" || !nameRegex.test(name)) {
+        unameError.innerHTML = "Please enter valid first name";
+        isValid = false;
+    } else {
+        unameError.innerHTML = "";
+    }
+
+    if (password === "" || !passwordRegex.test(password)) {
+        passwordError.innerHTML = "Please enter valid password";
+        isValid = false;
+    } else {
+        passwordError.innerHTML = "";
+    }
+
+    return isValid;
+
+}   
