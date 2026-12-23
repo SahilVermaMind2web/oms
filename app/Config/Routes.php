@@ -14,3 +14,5 @@ $routes->post('signUpSubmit', 'SignUpController::submit');
 $routes->get('/', 'HomePageController::index');
 $routes->get('aboutPage', 'HomePageController::about');
 // Admin Dashboard
+$routes->get('adminDashboard', 'AdminDashController::dashboard');
+$routes->get('adminClient', '');
