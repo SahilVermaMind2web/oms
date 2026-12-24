@@ -208,11 +208,11 @@
 
         <div class="nav">
 
-            <a href="http://localhost:8080/login">Login</a>
+            <a href="login">Login</a>
 
-            <a href="http://localhost:8080/signUp">Sign Up</a>
+            <a href="signUp">Sign Up</a>
 
-            <a href="http://localhost:8080/aboutPage">About</a>
+            <a href="aboutPage">About</a>
 
         </div>
 

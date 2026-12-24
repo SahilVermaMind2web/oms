@@ -2,22 +2,28 @@
 
 namespace App\Controllers;
 
-use App\Models\AdminModel;
+use App\Models\OrderModel;
+use App\Models\CustomerModel;
+use App\Models\AccountModels;
 
 class AdminDashController extends BaseController
 {
     public function dashboard()
     {
-        $adminModel = new AdminModel();
+        $orderModel = new OrderModel();
+        $customerModel = new CustomerModel();
+        $accountModel = new AccountModels();
 
         $data = [
-            'totalProductsSold' => $adminModel->getTotalProductsSold(),
-            'totalOrders' => $adminModel->getTotalOrders(),
-            'totalClients' => $adminModel->getTotalClients(),
-            'topClients' => []
+            'totalProductsSold' => $orderModel->getTotalProductsSold(),
+
+            'totalOrders' => $orderModel->getTotalOrders(),
+
+            'totalClients' => $customerModel->getTotalClients(),
+
+            'topClients' => $accountModel->getAccountDetails()
         ];
 
         return view('adminDashboard', $data);
     }
-    // public function dashboard
 }
