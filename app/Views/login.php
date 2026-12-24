@@ -98,7 +98,7 @@
             <span style="font-size:10px" class="passworderror"></span>
 
             <input type="submit" id="enter" value="Login">
-            Don't have an account?<a href="http://localhost:8080/signUp">Sign up</a>
+            Don't have an account?<a href="signUp">Sign up</a>
         </form>
 
     </div>

@@ -133,7 +133,7 @@
             <input id="button" type="submit" value="Sign Up">
 
             <h5>Already have an account!
-                <a href="http://localhost:8080/login" id="a">Login</a>
+                <a href="login" id="a">Login</a>
             </h5>
 
         </form>

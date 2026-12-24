@@ -134,8 +134,8 @@
     <!-- Navigation Bar -->
     <div class="navbar">
         <a href="<?= site_url('adminDashboard') ?>">Dashboard</a>
-        <a href="<?= site_url('clients') ?>">Clients</a>
-        <a href="<?= site_url('products') ?>">Products</a>
+        <a href="<?= site_url('admin-Products') ?>">Products</a>
+        <a href="<?= site_url('products') ?>">Clients</a>
         <a href="<?= site_url('orders') ?>">Orders</a>
         <a href="<?= site_url('logout') ?>">Logout</a>
     </div>
@@ -145,18 +145,15 @@
         <div class="dashboard">
 
             <div class="box">
-                <h3>Total Products Sold</h3>
-                <h1><?= $totalProductsSold ?></h1>
+                <h3>Total Products Sold: <?= $totalProductsSold ?></h3>
             </div>
 
             <div class="box">
-                <h3>Total Orders</h3>
-                <h1><?= $totalOrders ?></h1>
+                <h3>Total Orders: <?= $totalOrders ?></h3>
             </div>
 
             <div class="box">
-                <h3>Total Clients</h3>
-                <h1><?= $totalClients ?></h1>
+                <h3>Total Clients: <?= $totalClients ?></h3>
             </div>
 
         </div>
@@ -169,18 +166,25 @@
                 <tr>
                     <th>Name</th>
                     <th>Email</th>
+                    <th>Product Name</th>
                     <th>Orders</th>
                     <th>Quantity</th>
                     <th>Sales</th>
                 </tr>
 
-                <?php foreach ($topClients as $customer) { ?>
+                <?php foreach ($topClients as $client) { ?>
                     <tr>
-                        <td><?= esc($customer['full_name']) ?></td>
-                        <td><?= esc($customer['e_mail']) ?></td>
-                        <td><?= $customer['orders'] ?></td>
-                        <td><?= $customer['quantity'] ?></td>
-                        <td><?= $customer['sales'] ?></td>
+                        <td><?= htmlspecialchars($client['full_name']) ?></td>
+
+                        <td><?= htmlspecialchars($client['e_mail']) ?></td>
+
+                        <td><?= htmlspecialchars($client['product_name']) ?></td>
+
+                        <td><?= htmlspecialchars($client['orders']) ?></td>
+
+                        <td><?= htmlspecialchars($client['quantity']) ?></td>
+
+                        <td><?= htmlspecialchars($client['sales'], 2) ?></td>
                     </tr>
                 <?php } ?>
 
