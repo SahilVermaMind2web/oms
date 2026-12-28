@@ -1,0 +1,217 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+}
+
+.header {
+    background-color: #24566b;
+    color: white;
+    padding: 20px 30px;
+}
+
+.container {
+    width: 94%;
+    margin: 30px auto;
+}
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search {
+    padding: 11px;
+    width: 280px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.add-btn {
+    background-color: #24566b;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.table-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background-color: #eaf1f5;
+    padding: 15px;
+    color: #24566b;
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.product-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.active {
+    background-color: #d1fae5;
+    color: #047857;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #193e50;
+    padding: 15px 30px;
+    display: flex;
+    gap: 30px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.navbar a:hover {
+    background-color: #36758e;
+}
+
+.inactive {
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.edit-btn {
+    background-color: #2563eb;
+    color: white;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-btn {
+    background-color: #dc2626;
+    color: white;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background-color: green;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-right: 8px;
+}
+
+.btn-delete {
+    background-color: red;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.filter-section input,
+.filter-section select {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.filter-section input {
+    width: 200px;
+}
+
+.filter-section select {
+    min-width: 150px;
+    background-color: white;
+}
+
+.filter-section button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #24566b;
+    color: white;
+    cursor: pointer;
+}
+
+.reset-btn {
+    padding: 10px 20px;
+    background-color: #777;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.filter-section button:hover {
+    background-color: #183d4d;
+}
+
+.reset-btn:hover {
+    background-color: #555;
+}
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.add-btn {
+    background-color: #24566b;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background-color: #183e50;
+}
