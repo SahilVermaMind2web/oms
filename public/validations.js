@@ -94,34 +94,39 @@ function checkRole() {
     }
 }
 
+
 function login() {
 
-    let name = document.getElementById('uname').value;
+    let name = document.getElementById('uname').value.trim();
     let password = document.getElementById('password').value;
 
     let unameError = document.querySelector('.unameerror');
     let passwordError = document.querySelector('.passworderror');
 
-    const nameRegex = /^[a-zA-Z]+$/;
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-
     let isValid = true;
 
-    // First Name Validation
-    if (name === "" || !nameRegex.test(name)) {
-        unameError.innerHTML = "Please enter valid first name";
+    // Username validation
+    if (name === "") {
+        unameError.innerHTML = "Please enter username";
         isValid = false;
     } else {
         unameError.innerHTML = "";
     }
 
-    if (password === "" || !passwordRegex.test(password)) {
-        passwordError.innerHTML = "Please enter valid password";
+    // Password validation
+    if (password === "") {
+        passwordError.innerHTML = "Please enter password";
         isValid = false;
     } else {
         passwordError.innerHTML = "";
     }
 
     return isValid;
+}
+function openModal() {
+    document.getElementById('productModal').style.display = 'block';
+}
 
-}   
+function closeModal() {
+    document.getElementById('productModal').style.display = 'none';
+}

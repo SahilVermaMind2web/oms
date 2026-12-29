@@ -10,11 +10,11 @@ class OrderModel extends Model
     protected $allowedFields = ['id', 'product_id', 'order_id', 'quantity', 'unit_price', 'amount', 'is_deleted'];
     public function getTotalOrders()
     {
-        return $this->db->table('orders_details')->countAllResults();
+        return $this->countAllResults();
     }
 
     public function getTotalProductsSold()
     {
-        return $this->db->table('orders_details')->selectSum('quantity')->get()->getRow()->quantity;
+        return $this->selectSum('quantity')->get()->getRow()->quantity;
     }
 }
