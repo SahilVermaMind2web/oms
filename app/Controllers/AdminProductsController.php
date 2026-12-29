@@ -1,27 +1,71 @@
 <?php
 
-namespace App\Controllers; // Defines the controller namespace.
+namespace App\Controllers;
 
-use App\Models\AccountModels; // Imports the AccountModels model.
-use App\Models\CategoriesModel; // Imports the CategoriesModel model.
+use App\Models\CategoriesModel;
+use App\Models\AccountModels;
+use App\Models\ProductModel;
 
 class AdminProductsController extends BaseController
 {
     public function index()
     {
-        $accountModel = new AccountModels(); // Creates an object of AccountModels.
-        $categoryModel = new CategoriesModel(); // Creates an object of CategoriesModel.
+        $accountModel = new AccountModels();
+        $categoryModel = new CategoriesModel();
 
-        $clientId = $this->request->getGet('client_id'); // Gets the client ID from the GET request.
-        $status = $this->request->getGet('status'); // Gets the product status from the GET request.
+        // Get filter values from URL
+        $clientId = $this->request->getGet('client_id') ?? '';
+        $status = $this->request->getGet('status') ?? '';
+        $search = $this->request->getGet('search') ?? '';
+        $categoryId = $this->request->getGet('category_id') ?? '';
 
-        $data['products'] = $accountModel->getProducts($clientId, $status); // Fetches products based on client ID and status.
-        $data['clients'] = $accountModel->getClients(); // Fetches all clients from the database.
-        $data['categories'] = $categoryModel->findAll(); // Fetches all categories from the categories table.
+        // Pagination settings
+        $limit = 5;
+        $page = max(1, (int) ($this->request->getGet('page') ?? 1));
 
-        $data['clientId'] = $clientId; // Stores the selected client ID for the view.
-        $data['status'] = $status; // Stores the selected status for the view.
+        // Count total products
+        $totalProducts = $accountModel->countProducts(
+            $clientId,
+            $status,
+            $categoryId,
+            $search
+        );
 
-        return view('adminProducts', $data); // Loads the adminProducts view and passes the data.
+        // Calculate total pages
+        $totalPages = ceil($totalProducts / $limit);
+
+        // Check requested page
+        if ($totalPages > 0 && $page > $totalPages) {
+            $page = $totalPages;
+        }
+
+        // Calculate offset
+        $offset = ($page - 1) * $limit;
+
+        // Get products
+        $data['products'] = $accountModel->getProducts(
+            $clientId,
+            $status,
+            $categoryId,
+            $search,
+            $limit,
+            $offset
+        );
+
+        // Get clients and categories
+        $data['clients'] = $accountModel->getClients();
+        $data['categories'] = $categoryModel->findAll();
+
+        // Pass filter values to view
+        $data['search'] = $search;
+        $data['clientId'] = $clientId;
+        $data['categoryId'] = $categoryId;
+        $data['status'] = $status;
+
+        // Pass pagination values
+        $data['totalPages'] = $totalPages;
+        $data['currentPage'] = $page;
+
+        return view('adminProducts', $data);
     }
 }

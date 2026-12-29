@@ -6,8 +6,6 @@ use App\Models\AccountModels;
 
 class SignUpController extends BaseController
 {
-
-    // Counts the user role
     public function signUp()
     {
         $db = \Config\Database::connect();
@@ -19,7 +17,6 @@ class SignUpController extends BaseController
         return view('signUp', ['adminExists' => $adminCount > 0]);
     }
 
-    // get the name from the sign up page
     public function submit()
     {
         $name = $this->request->getPost('name');
@@ -39,6 +36,7 @@ class SignUpController extends BaseController
 
         // Check Admin
         if ($role == 1) {
+
             $db = \Config\Database::connect();
 
             $adminCount = $db->table('account_details')
@@ -51,14 +49,14 @@ class SignUpController extends BaseController
             }
         }
 
-        // Hash password
+        // Hash password using SHA-256
         $password = hash('sha256', $password);
 
         // Store data
         $data = [
             'first_name' => $name,
             'last_name' => $lastname,
-            'full_name'  => $fullname,
+            'full_name' => $fullname,
             'username' => $username,
             'e_mail' => $email,
             'password' => $password,

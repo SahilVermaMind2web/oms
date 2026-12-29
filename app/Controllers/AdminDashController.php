@@ -24,6 +24,6 @@ class AdminDashController extends BaseController
             'topClients' => $accountModel->getAccountDetails()
         ];
 
-        return view('adminDashboard', $data);
+        return view('admin-Dashboard', $data);
     }
 }

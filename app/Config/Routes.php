@@ -15,5 +15,6 @@ $routes->get('/', 'HomePageController::index');
 $routes->get('aboutPage', 'HomePageController::about');
 // Admin Dashboard
 $routes->get('admin-Dashboard', 'AdminDashController::dashboard');
-//Admin's Client
+//Admin's Product   
 $routes->get('admin-Products', 'AdminProductsController::index');
+$routes->post('add-Products', 'AdminProductsController::addProduct');
