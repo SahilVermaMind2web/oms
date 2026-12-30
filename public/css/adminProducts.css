@@ -259,3 +259,31 @@ td {
 .modal-content label {
     font-weight: bold;
 }
+.pagination {
+    text-align: center;
+    margin: 20px;
+}
+
+.pagination a {
+    display: inline-block;
+    padding: 8px 15px;
+    margin: 3px;
+    text-decoration: none;
+    background-color: #24566b;
+    color: white;
+    border-radius: 5px;
+}
+
+.pagination a.active {
+    background-color: green;
+}
+
+.pagination a:hover {
+    background-color: #367f99;
+}
+
+.pagination a.disable {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+}

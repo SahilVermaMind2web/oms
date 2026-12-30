@@ -22,7 +22,7 @@ class LoginController extends BaseController
         $model = new AccountModels();
 
         // Find username
-        $user = $model->where('username', $username)->first();
+        $user = $model->getUserByUsername($username);
 
         // Check username
         if (!$user) {
