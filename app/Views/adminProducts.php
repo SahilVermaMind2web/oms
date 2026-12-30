@@ -16,8 +16,8 @@
     <div class="navbar">
         <a href="<?= site_url('admin-Dashboard') ?>">Dashboard</a>
         <a href="<?= site_url('admin-Products') ?>">Products</a>
-        <a href="<?= site_url('Clients') ?>">Clients</a>
-        <a href="<?= site_url('orders') ?>">Orders</a>
+        <a href="<?= site_url('admin-Orders') ?>">Orders</a>
+        <a href="<?= site_url('clients') ?>">Clients</a>
         <a href="<?= site_url('logout') ?>">Logout</a>
     </div>
 
@@ -117,8 +117,9 @@
             <!-- Status Dropdown -->
             <select name="status">
                 <option value="">All Status</option>
-                <option value="0" <?= (($status ?? '') === '0') ? 'selected' : '' ?>>Active</option>
-                <option value="1" <?= (($status ?? '') === '1') ? 'selected' : '' ?>>Inactive</option>
+                <option value="1" <?= (($status ?? '') === '1') ? 'selected' : '' ?>>Active</option>
+                <option value="0" <?= (($status ?? '') === '0') ? 'selected' : '' ?>>Inactive</option>
+            </select>
             </select>
 
             <button type="submit" class="add-btn">Search</button>
@@ -131,7 +132,6 @@
         <div class="table-container">
 
             <table border="1">
-
                 <tr>
                     <th>Product Name</th>
                     <th>Image</th>
@@ -154,16 +154,20 @@
                             <td><?= htmlspecialchars($row['price'] ?? '') ?></td>
 
                             <td>
-                                <?php if (($row['is_deleted'] ?? 0) == 0) { ?>
+                                <?php if (($row['status'] ?? 0) == 1) { ?>
                                     <span class="active">Active</span>
                                 <?php } else { ?>
                                     <span class="inactive">Inactive</span>
                                 <?php } ?>
                             </td>
+                            </td>
 
                             <td>
-                                <a href="<?= site_url('edit/' . $row['id']) ?>" class="btn-edit">Edit</a>
-                                <a href="<?= site_url('delete/' . $row['id']) ?>" class="btn-delete">Delete</a>
+                                <a href="<?= base_url('edit/' . $row['id']) ?>" class="btn-edit">Edit</a>
+
+                                <a href="<?= base_url('delete/' . $row['id']) ?>"
+                                    class="btn-delete"
+                                    onclick="return confirm('Are you sure you want to delete this Record?')">Delete </a>
                             </td>
                         </tr>
 
@@ -180,6 +184,68 @@
             </table>
         </div>
 
+        <?php
+        $currentPage = (int) ($currentPage ?? 1);
+        $totalPages = (int) ($totalPages ?? 0);
+        $search = $search ?? '';
+        $clientId = $clientId ?? '';
+        $categoryId = $categoryId ?? '';
+        $status = $status ?? '';
+        ?>
+
+        <!-- Pagination -->
+        <div class="pagination">
+
+            <!-- Prev button -->
+            <?php if ($currentPage <= 1) { ?>
+
+                <a href="#" class="disable">Prev</a>
+
+            <?php } else { ?>
+
+                <a href="?page=<?= $currentPage - 1; ?>&search=<?= urlencode($search); ?>&client_id=<?= $clientId; ?>&category_id=<?= $categoryId; ?>&status=<?= $status; ?>">
+                    Prev
+                </a>
+
+            <?php } ?>
+
+
+            <!-- Page numbers -->
+            <?php
+            for ($i = $currentPage - 1; $i <= $currentPage + 1; $i++) {
+
+                if ($i >= 1 && $i <= $totalPages) {
+            ?>
+
+                    <a href="?page=<?= $i; ?>&search=<?= urlencode($search); ?>&client_id=<?= $clientId; ?>&category_id=<?= $categoryId; ?>&status=<?= $status; ?>"
+                        class="<?= ($i == $currentPage) ? 'active' : ''; ?>">
+
+                        <?= $i; ?>
+
+                    </a>
+
+            <?php
+                }
+            }
+            ?>
+
+
+            <!-- Next button -->
+            <?php if ($currentPage >= $totalPages || $totalPages == 0) { ?>
+
+                <a href="#" class="disable">Next</a>
+
+            <?php } else { ?>
+
+                <a href="?page=<?= $currentPage + 1; ?>&search=<?= urlencode($search); ?>&client_id=<?= $clientId; ?>&category_id=<?= $categoryId; ?>&status=<?= $status; ?>">
+                    Next
+                </a>
+
+            <?php } ?>
+
+        </div>
+
+    </div>
     </div>
 
 </body>

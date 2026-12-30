@@ -18,3 +18,6 @@ $routes->get('admin-Dashboard', 'AdminDashController::dashboard');
 //Admin's Product   
 $routes->get('admin-Products', 'AdminProductsController::index');
 $routes->post('add-Products', 'AdminProductsController::addProduct');
+$routes->get('delete/(:num)', 'AdminProductsController::delete/$1');
+//Admin's Orders
+$routes->get('admin-Orders', 'AdmnOrderController::');

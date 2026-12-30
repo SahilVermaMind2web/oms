@@ -8,11 +8,9 @@ class SignUpController extends BaseController
 {
     public function signUp()
     {
-        $db = \Config\Database::connect();
+        $accountModel = new AccountModels();
 
-        $adminCount = $db->table('account_details')
-            ->where('user_role', 1)
-            ->countAllResults();
+        $adminCount = $accountModel->getAdminCount();
 
         return view('signUp', ['adminExists' => $adminCount > 0]);
     }
@@ -28,20 +26,16 @@ class SignUpController extends BaseController
         $cPassword = $this->request->getPost('cpassword');
         $role = $this->request->getPost('role');
 
-        // Check passwords
         if ($password != $cPassword) {
             echo "Passwords do not match!";
             return;
         }
 
-        // Check Admin
+        $model = new AccountModels();
+
         if ($role == 1) {
 
-            $db = \Config\Database::connect();
-
-            $adminCount = $db->table('account_details')
-                ->where('user_role', 1)
-                ->countAllResults();
+            $adminCount = $model->getAdminCount();
 
             if ($adminCount > 0) {
                 echo "Admin already exists!";
@@ -49,10 +43,8 @@ class SignUpController extends BaseController
             }
         }
 
-        // Hash password using SHA-256
         $password = hash('sha256', $password);
 
-        // Store data
         $data = [
             'first_name' => $name,
             'last_name' => $lastname,
@@ -63,8 +55,6 @@ class SignUpController extends BaseController
             'user_role' => $role
         ];
 
-        // Insert data
-        $model = new AccountModels();
         $result = $model->insertAccount($data);
 
         if ($result) {

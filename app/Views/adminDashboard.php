@@ -26,8 +26,8 @@
     <div class="navbar">
         <a href="<?= site_url('admin-Dashboard') ?>">Dashboard</a>
         <a href="<?= site_url('admin-Products') ?>">Products</a>
-        <a href="<?= site_url('products') ?>">Clients</a>
-        <a href="<?= site_url('orders') ?>">Orders</a>
+        <a href="<?= site_url('admin-Orders') ?>">Orders</a>
+        <a href="<?= site_url('clients') ?>">Clients</a>
         <a href="<?= site_url('logout') ?>">Logout</a>
     </div>
 
@@ -66,19 +66,13 @@
                 <?php foreach ($topClients as $client) { ?>
                     <tr>
                         <td><?= htmlspecialchars($client['full_name']) ?></td>
-
                         <td><?= htmlspecialchars($client['e_mail']) ?></td>
-
-                        <td><?= htmlspecialchars($client['product_name']) ?></td>
-
+                        <td><?= htmlspecialchars($client['product_name'] ?? '') ?></td>
                         <td><?= htmlspecialchars($client['orders']) ?></td>
-
-                        <td><?= htmlspecialchars($client['quantity']) ?></td>
-
-                        <td><?= htmlspecialchars($client['sales']) ?></td>
+                        <td><?= htmlspecialchars($client['quantity'] ?? 0) ?></td>
+                        <td><?= htmlspecialchars($client['sales'] ?? 0) ?></td>
                     </tr>
                 <?php } ?>
-
             </table>
 
         </div>
