@@ -16,28 +16,33 @@ class LoginController extends BaseController
         $username = $this->request->getPost('uname');
         $password = $this->request->getPost('password');
 
-        // Hash entered password
+        if (empty($username) || empty($password)) {
+            echo "Please enter username and password!";
+            return;
+        }
+
+        if (!is_string($username) || !is_string($password)) {
+            echo "Invalid input!";
+            return;
+        }
+
+        $username = trim($username);
+
         $loginhashedPassword = hash('sha256', $password);
 
         $model = new AccountModels();
 
-        // Find username
+
         $user = $model->getUserByUsername($username);
 
-        // Check username
+
         if (!$user) {
             echo "Username is incorrect!";
-        }
-
-        // Check password
-        elseif ($loginhashedPassword != $user['password']) {
+        } elseif (!isset($user['password']) || $loginhashedPassword != $user['password']) {
             echo "Password is incorrect!";
-        }
-
-        // Check user role
-        elseif ($user['user_role'] == 1) {
+        } elseif (isset($user['user_role']) && $user['user_role'] == 1) {
             return redirect()->to('admin-Dashboard');
-        } elseif ($user['user_role'] == 2) {
+        } elseif (isset($user['user_role']) && $user['user_role'] == 2) {
             return redirect()->to('client-Dashboard');
         } else {
             echo "Invalid user role!";

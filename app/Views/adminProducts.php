@@ -26,15 +26,15 @@
         <div class="top-section">
             <h2>Products List</h2>
 
-            <button type="button" class="add-btn" onclick="openModal()">
+            <button type="button" class="add-btn" onclick="addProductModal()">
                 + Add Product
             </button>
 
             <!-- Add Product Modal -->
-            <div id="productModal" class="modal">
+            <div id="addProductModal" class="modal">
                 <div class="modal-content">
 
-                    <span class="close" onclick="closeModal()">&times;</span>
+                    <span class="close" onclick="closeProductModal()">&times;</span>
 
                     <h2>Add New Product</h2>
 
@@ -52,7 +52,7 @@
 
                             <?php foreach (($clients ?? []) as $client) { ?>
                                 <option value="<?= $client['id'] ?>">
-                                    <?= htmlspecialchars($client['full_name']) ?>
+                                    <?= esc($client['full_name']) ?>
                                 </option>
                             <?php } ?>
                         </select>
@@ -63,7 +63,7 @@
 
                             <?php foreach (($categories ?? []) as $category) { ?>
                                 <option value="<?= $category['id'] ?>">
-                                    <?= htmlspecialchars($category['category_name']) ?>
+                                    <?= esc($category['category_name']) ?>
                                 </option>
                             <?php } ?>
                         </select>
@@ -88,7 +88,7 @@
 
             <input type="search" name="search"
                 placeholder="Enter Product name..."
-                value="<?= htmlspecialchars($search ?? '') ?>">
+                value="<?= esc($search ?? '') ?>">
 
             <!-- Client Dropdown -->
             <select name="client_id">
@@ -97,7 +97,7 @@
                 <?php foreach (($clients ?? []) as $client) { ?>
                     <option value="<?= $client['id'] ?>"
                         <?= (($clientId ?? '') == $client['id']) ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($client['full_name']) ?>
+                        <?= esc($client['full_name']) ?>
                     </option>
                 <?php } ?>
             </select>
@@ -109,7 +109,7 @@
                 <?php foreach (($categories ?? []) as $category) { ?>
                     <option value="<?= $category['id'] ?>"
                         <?= (($categoryId ?? '') == $category['id']) ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($category['category_name']) ?>
+                        <?= esc($category['category_name']) ?>
                     </option>
                 <?php } ?>
             </select>
@@ -117,8 +117,8 @@
             <!-- Status Dropdown -->
             <select name="status">
                 <option value="">All Status</option>
-                <option value="1" <?= (($status ?? '') === '1') ? 'selected' : '' ?>>Active</option>
-                <option value="0" <?= (($status ?? '') === '0') ? 'selected' : '' ?>>Inactive</option>
+                <option value="1" <?= (($status ?? '') === '0') ? 'selected' : '' ?>>Active</option>
+                <option value="0" <?= (($status ?? '') === '1') ? 'selected' : '' ?>>Inactive</option>
             </select>
             </select>
 
@@ -147,14 +147,14 @@
                     <?php foreach ($products as $row) { ?>
 
                         <tr>
-                            <td><?= htmlspecialchars($row['product_name'] ?? '') ?></td>
-                            <td><?= htmlspecialchars($row['images_of_products'] ?? '') ?></td>
-                            <td><?= htmlspecialchars($row['full_name'] ?? '') ?></td>
-                            <td><?= htmlspecialchars($row['stock_quantity'] ?? '') ?></td>
-                            <td><?= htmlspecialchars($row['price'] ?? '') ?></td>
+                            <td><?= esc($row['product_name'] ?? '') ?></td>
+                            <td><?= esc($row['images_of_products'] ?? '') ?></td>
+                            <td><?= esc($row['full_name'] ?? '') ?></td>
+                            <td><?= esc($row['stock_quantity'] ?? '') ?></td>
+                            <td>₹<?= esc($row['price'] ?? '') ?></td>
 
                             <td>
-                                <?php if (($row['status'] ?? 0) == 1) { ?>
+                                <?php if (($row['status'] ?? 1) == 0) { ?>
                                     <span class="active">Active</span>
                                 <?php } else { ?>
                                     <span class="inactive">Inactive</span>
@@ -163,8 +163,10 @@
                             </td>
 
                             <td>
-                                <a href="<?= base_url('edit/' . $row['id']) ?>" class="btn-edit">Edit</a>
-
+                                <button type="button" class="btn-edit"
+                                    onclick="editProductModal(<?= $row['id'] ?>)">
+                                    Edit
+                                </button>
                                 <a href="<?= base_url('delete/' . $row['id']) ?>"
                                     class="btn-delete"
                                     onclick="return confirm('Are you sure you want to delete this Record?')">Delete </a>
@@ -180,7 +182,63 @@
                     </tr>
 
                 <?php } ?>
+                <!-- Edit Product Modal -->
+                <div id="editProductModal" class="modal">
 
+                    <div class="modal-content">
+
+                        <span class="close" onclick="closeEditProductModal()">&times;</span>
+
+                        <h2>Edit Product</h2>
+
+                        <form method="POST" action="<?= site_url('update-Products') ?>">
+
+                            <input type="hidden" name="id" id="edit_id">
+
+                            <label>Product Name:</label>
+                            <input type="text" name="product_name" id="edit_product_name" required>
+
+                            <label>Product Image:</label>
+                            <input type="text" name="images_of_products" id="edit_image">
+
+                            <label>Client:</label>
+                            <select name="account_details_id" id="edit_client" required>
+
+                                <option value="">Select Client</option>
+
+                                <?php foreach (($clients ?? []) as $client) { ?>
+                                    <option value="<?= $client['id'] ?>">
+                                        <?= esc($client['full_name']) ?>
+                                    </option>
+                                <?php } ?>
+
+                            </select>
+
+                            <label>Category:</label>
+                            <select name="category_id" id="edit_category" required>
+
+                                <option value="">Select Category</option>
+
+                                <?php foreach (($categories ?? []) as $category) { ?>
+                                    <option value="<?= $category['id'] ?>">
+                                        <?= esc($category['category_name']) ?>
+                                    </option>
+                                <?php } ?>
+
+                            </select>
+
+                            <label>Stock Quantity:</label>
+                            <input type="number" name="stock_quantity" id="edit_stock" required>
+
+                            <label>Price:</label>
+                            <input type="number" name="price" id="edit_price" step="0.01" required>
+
+                            <button type="submit" class="add-btn">Update Product</button>
+
+                        </form>
+
+                    </div>
+                </div>
             </table>
         </div>
 
@@ -192,58 +250,58 @@
         $categoryId = $categoryId ?? '';
         $status = $status ?? '';
         ?>
+    </div>
 
-        <!-- Pagination -->
-        <div class="pagination">
+    <!-- Pagination -->
+    <div class="pagination">
 
-            <!-- Prev button -->
-            <?php if ($currentPage <= 1) { ?>
+        <!-- Prev button -->
+        <?php if ($currentPage <= 1) { ?>
 
-                <a href="#" class="disable">Prev</a>
+            <a href="#" class="disable">Prev</a>
 
-            <?php } else { ?>
+        <?php } else { ?>
 
-                <a href="?page=<?= $currentPage - 1; ?>&search=<?= urlencode($search); ?>&client_id=<?= $clientId; ?>&category_id=<?= $categoryId; ?>&status=<?= $status; ?>">
-                    Prev
+            <a href="?page=<?= $currentPage - 1; ?>&search=<?= urlencode($search); ?>&client_id=<?= $clientId; ?>&category_id=<?= $categoryId; ?>&status=<?= $status; ?>">
+                Prev
+            </a>
+
+        <?php } ?>
+
+
+        <!-- Page numbers -->
+        <?php
+        for ($i = $currentPage - 1; $i <= $currentPage + 1; $i++) {
+
+            if ($i >= 1 && $i <= $totalPages) {
+        ?>
+
+                <a href="?page=<?= $i; ?>&search=<?= urlencode($search); ?>&client_id=<?= $clientId; ?>&category_id=<?= $categoryId; ?>&status=<?= $status; ?>"
+                    class="<?= ($i == $currentPage) ? 'active' : ''; ?>">
+
+                    <?= $i; ?>
+
                 </a>
 
-            <?php } ?>
-
-
-            <!-- Page numbers -->
-            <?php
-            for ($i = $currentPage - 1; $i <= $currentPage + 1; $i++) {
-
-                if ($i >= 1 && $i <= $totalPages) {
-            ?>
-
-                    <a href="?page=<?= $i; ?>&search=<?= urlencode($search); ?>&client_id=<?= $clientId; ?>&category_id=<?= $categoryId; ?>&status=<?= $status; ?>"
-                        class="<?= ($i == $currentPage) ? 'active' : ''; ?>">
-
-                        <?= $i; ?>
-
-                    </a>
-
-            <?php
-                }
+        <?php
             }
-            ?>
+        }
+        ?>
 
+        <!-- Next button -->
+        <?php if ($currentPage >= $totalPages || $totalPages == 0) { ?>
 
-            <!-- Next button -->
-            <?php if ($currentPage >= $totalPages || $totalPages == 0) { ?>
+            <a href="#" class="disable">Next</a>
 
-                <a href="#" class="disable">Next</a>
+        <?php } else { ?>
 
-            <?php } else { ?>
+            <a href="?page=<?= $currentPage + 1; ?>&search=<?= urlencode($search); ?>&client_id=<?= $clientId; ?>&category_id=<?= $categoryId; ?>&status=<?= $status; ?>">
+                Next
+            </a>
 
-                <a href="?page=<?= $currentPage + 1; ?>&search=<?= urlencode($search); ?>&client_id=<?= $clientId; ?>&category_id=<?= $categoryId; ?>&status=<?= $status; ?>">
-                    Next
-                </a>
+        <?php } ?>
 
-            <?php } ?>
-
-        </div>
+    </div>
 
     </div>
     </div>

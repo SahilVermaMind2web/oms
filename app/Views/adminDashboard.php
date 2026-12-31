@@ -65,12 +65,12 @@
 
                 <?php foreach ($topClients as $client) { ?>
                     <tr>
-                        <td><?= htmlspecialchars($client['full_name']) ?></td>
-                        <td><?= htmlspecialchars($client['e_mail']) ?></td>
-                        <td><?= htmlspecialchars($client['product_name'] ?? '') ?></td>
-                        <td><?= htmlspecialchars($client['orders']) ?></td>
-                        <td><?= htmlspecialchars($client['quantity'] ?? 0) ?></td>
-                        <td><?= htmlspecialchars($client['sales'] ?? 0) ?></td>
+                        <td><?= esc($client['full_name']) ?></td>
+                        <td><?= esc($client['e_mail']) ?></td>
+                        <td><?= esc($client['product_name'] ?? '') ?></td>
+                        <td><?= esc($client['orders']) ?></td>
+                        <td><?= esc($client['quantity'] ?? 0) ?></td>
+                        <td><?= esc($client['sales'] ?? 0) ?></td>
                     </tr>
                 <?php } ?>
             </table>

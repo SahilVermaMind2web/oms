@@ -123,10 +123,19 @@ function login() {
 
     return isValid;
 }
-function openModal() {
-    document.getElementById('productModal').style.display = 'block';
+function addProductModal() {
+    document.getElementById('addProductModal').style.display = 'block';
 }
 
-function closeModal() {
-    document.getElementById('productModal').style.display = 'none';
+function closeProductModal() {
+    document.getElementById('addProductModal').style.display = 'none';
+}
+function editProductModal(id) {
+    document.getElementById('editProductModal').style.display = 'block';
+
+    document.getElementById('edit_id').value = id;
+}
+
+function closeEditProductModal() {
+    document.getElementById('editProductModal').style.display = 'none';
 }

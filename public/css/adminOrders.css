@@ -1,150 +1,131 @@
- body {
-     margin: 0;
-     padding: 0;
-     font-family: Arial, sans-serif;
-     background-color: #f1f5f9;
- }
 
- .header {
-     background-color: #24566b;
-     color: white;
-     padding: 20px 30px;
- }
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+}
 
- .container {
-     width: 94%;
-     margin: 30px auto;
- }
+/* Header */
+.header {
+    background-color: #24566b;
+    color: white;
+    padding: 20px 30px;
+}
 
- .top-section {
-     display: flex;
-     justify-content: space-between;
-     align-items: center;
-     margin-bottom: 20px;
-     flex-wrap: wrap;
-     gap: 15px;
- }
+/* Navigation Bar */
+.navbar {
+    background-color: #193e50;
+    padding: 15px 30px;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
 
- .search {
-     padding: 11px;
-     width: 280px;
-     border: 1px solid #ccc;
-     border-radius: 6px;
-     font-size: 14px;
- }
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
 
- /* Search Button */
- .search-btn {
-     background-color: #24566b;
-     color: white;
-     padding: 11px 18px;
-     border: none;
-     border-radius: 6px;
-     cursor: pointer;
- }
+.navbar a:hover {
+    background-color: #36758e;
+}
 
- .search-btn:hover {
-     background-color: #183e50;
- }
+/* Main Container */
+.container {
+    width: 94%;
+    margin: 30px auto;
+}
 
- /* Navigation Bar */
- .navbar {
-     background-color: #193e50;
-     padding: 15px 30px;
-     display: flex;
-     gap: 30px;
- }
+/* Top Section */
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
- .navbar a {
-     color: white;
-     text-decoration: none;
-     font-size: 15px;
-     padding: 8px 12px;
-     border-radius: 5px;
- }
+.top-section h2 {
+    color: #24566b;
+}
+/* Table Container */
+.table-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
 
- .navbar a:hover {
-     background-color: #36758e;
- }
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
 
- /* Table Container */
- .table-container {
-     background-color: white;
-     padding: 20px;
-     border-radius: 10px;
-     overflow-x: auto;
- }
+th {
+    background-color: #eaf1f5;
+    padding: 15px;
+    color: #24566b;
+    white-space: nowrap;
+}
 
- table {
-     width: 100%;
-     border-collapse: collapse;
-     text-align: left;
- }
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+}
 
- th {
-     background-color: #eaf1f5;
-     padding: 15px;
-     color: #24566b;
-     white-space: nowrap;
- }
+/* Order Status */
+.pending {
+    background-color: #fef3c7;
+    color: #b45309;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
 
- td {
-     padding: 13px 15px;
-     border-bottom: 1px solid #ddd;
- }
+.completed {
+    background-color: #d1fae5;
+    color: #047857;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
 
- /* Order Status */
- .pending {
-     background-color: #fef3c7;
-     color: #b45309;
-     padding: 6px 12px;
-     border-radius: 15px;
-     font-size: 12px;
- }
+.cancelled {
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
 
- .completed {
-     background-color: #d1fae5;
-     color: #047857;
-     padding: 6px 12px;
-     border-radius: 15px;
-     font-size: 12px;
- }
+/* No Records */
+.no-record {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
 
- .cancelled {
-     background-color: #fee2e2;
-     color: #dc2626;
-     padding: 6px 12px;
-     border-radius: 15px;
-     font-size: 12px;
- }
+.btn-edit {
+    background-color: green;
+    color: white;
+    padding: 8px 12px;
+        text-decoration: none;
+        border-radius: 5px;
+}
 
- /* Action Buttons */
- .btn-edit {
-     background-color: green;
-     color: white;
-     padding: 8px 15px;
-     text-decoration: none;
-     border-radius: 5px;
-     margin-right: 8px;
-     border: none;
-     cursor: pointer;
- }
-
- .btn-delete {
-     background-color: red;
-     color: white;
-     padding: 8px 15px;
-     text-decoration: none;
-     border-radius: 5px;
-     border: none;
-     cursor: pointer;
- }
-
- /* Button Hover */
- .btn-edit:hover {
-     background-color: #166534;
- }
-
- .btn-delete:hover {
-     background-color: #b91c1c;
- }
+.btn-delete {
+    background-color: red;
+    color: white;
+    padding: 8px 12px;
+        text-decoration: none;
+        border-radius: 5px;
+}
