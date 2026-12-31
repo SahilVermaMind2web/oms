@@ -12,6 +12,10 @@ class SignUpController extends BaseController
 
         $adminCount = $accountModel->getAdminCount();
 
+        if (!is_numeric($adminCount)) {
+            $adminCount = 0;
+        }
+
         return view('signUp', ['adminExists' => $adminCount > 0]);
     }
 
@@ -19,13 +23,42 @@ class SignUpController extends BaseController
     {
         $name = $this->request->getPost('name');
         $lastname = $this->request->getPost('lname');
-        $fullname = $name . " " . $lastname;
         $email = $this->request->getPost('email');
         $username = $this->request->getPost('uname');
         $password = $this->request->getPost('password');
         $cPassword = $this->request->getPost('cpassword');
         $role = $this->request->getPost('role');
 
+        // Check empty fields
+        if (
+            empty($name) || empty($lastname) || empty($email) || empty($username) || empty($password) || empty($cPassword) || empty($role)
+        ) {
+            echo "Please fill all fields!";
+            return;
+        }
+
+        // Check input types
+        if (
+            !is_string($name) || !is_string($lastname) || !is_string($email) || !is_string($username) || !is_string($password) || !is_string($cPassword)
+        ) {
+            echo "Invalid input!";
+            return;
+        }
+
+        $name = trim($name);
+        $lastname = trim($lastname);
+        $email = trim($email);
+        $username = trim($username);
+
+        $fullname = $name . " " . $lastname;
+
+        // Check role
+        if (!in_array($role, ['1', '2', 1, 2])) {
+            echo "Invalid user role!";
+            return;
+        }
+
+        // Check password
         if ($password != $cPassword) {
             echo "Passwords do not match!";
             return;
@@ -33,8 +66,8 @@ class SignUpController extends BaseController
 
         $model = new AccountModels();
 
+        // Check whether admin already exists
         if ($role == 1) {
-
             $adminCount = $model->getAdminCount();
 
             if ($adminCount > 0) {
